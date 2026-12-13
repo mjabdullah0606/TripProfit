@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- Draw the trip profit window on top of other apps. The user grants this in system settings. -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
@@ -51,16 +50,14 @@
         </service>
 
         <!--
-            Foreground service that will own the overlay window.
-            Declared but disabled until the service class is implemented in Step 4.
-            Step 4: remove android:enabled="false" and tools:ignore="MissingClass".
+            Foreground service that owns the floating overlay window. Not exported: only this app
+            starts it. specialUse is required on Android 14+ and needs the
+            FOREGROUND_SERVICE_SPECIAL_USE permission declared above.
         -->
         <service
             android:name=".service.OverlayForegroundService"
-            android:enabled="false"
             android:exported="false"
-            android:foregroundServiceType="specialUse"
-            tools:ignore="MissingClass">
+            android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Shows a floating, read-only trip profit overlay while the driver is online" />

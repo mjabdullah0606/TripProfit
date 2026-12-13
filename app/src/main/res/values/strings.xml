@@ -112,4 +112,47 @@
     <string name="settings_section_about">About</string>
     <string name="settings_about_privacy">All data stays on this device. TripProfit does not use the internet.</string>
     <string name="settings_about_read_only">TripProfit is read-only. It never taps, accepts or changes anything in other apps.</string>
+    <!-- Floating overlay card -->
+    <string name="overlay_label_fare">Fare</string>
+    <string name="overlay_label_pickup_distance">Pickup distance</string>
+    <string name="overlay_label_trip_distance">Trip distance</string>
+    <string name="overlay_label_profit">Profit</string>
+    <string name="overlay_label_status">Status</string>
+    <string name="overlay_value_none">--</string>
+    <string name="overlay_status_waiting">Waiting for data</string>
+    <string name="overlay_action_collapse">Collapse overlay</string>
+    <string name="overlay_action_expand">Expand overlay</string>
+    <string name="overlay_action_close">Close overlay</string>
+    <string name="overlay_action_lock">Lock position</string>
+    <string name="overlay_action_unlock">Unlock position</string>
+
+    <!-- Overlay foreground-service notification (required by Android for any foreground service) -->
+    <string name="overlay_channel_name">Overlay status</string>
+    <string name="overlay_channel_description">Shown while the floating overlay is running</string>
+    <string name="overlay_notification_title">TripProfit overlay is on</string>
+    <string name="overlay_notification_text">Tap to open TripProfit. Use the close button on the overlay to turn it off.</string>
+
+    <!-- Home: overlay control -->
+    <string name="home_overlay_title">Floating overlay</string>
+    <string name="home_overlay_on">The overlay is showing on top of your apps.</string>
+    <string name="home_overlay_off">The overlay is off.</string>
+    <string name="home_overlay_permission_needed">Allow display over other apps, then turn the overlay on again.</string>
+
+    <!-- Settings: overlay -->
+    <string name="settings_section_overlay">Floating overlay</string>
+    <string name="settings_overlay_size">Size</string>
+    <string name="settings_overlay_transparency">Transparency</string>
+    <string name="settings_overlay_percent">%1$d%%</string>
+    <string name="settings_overlay_position">Position</string>
+    <string name="settings_overlay_anchor_top_left">Top left</string>
+    <string name="settings_overlay_anchor_top_right">Top right</string>
+    <string name="settings_overlay_anchor_bottom_left">Bottom left</string>
+    <string name="settings_overlay_anchor_bottom_right">Bottom right</string>
+    <string name="settings_overlay_reset_position">Reset position</string>
+    <string name="settings_overlay_always_on_top">Always on top</string>
+    <string name="settings_overlay_always_on_top_summary">Turn off to hide the overlay while TripProfit is open</string>
+    <string name="settings_overlay_lock_position">Lock position</string>
+    <string name="settings_overlay_lock_position_summary">Stops the overlay from being dragged</string>
+    <string name="settings_overlay_remember_position">Remember position</string>
+    <string name="settings_overlay_remember_position_summary">Reopen the overlay where you left it</string>
 </resources>

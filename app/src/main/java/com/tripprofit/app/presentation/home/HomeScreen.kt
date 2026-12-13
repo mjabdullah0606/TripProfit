@@ -8,9 +8,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.LocalGasStation
 import androidx.compose.material.icons.rounded.Payments
 import androidx.compose.material.icons.rounded.Receipt
@@ -22,15 +24,18 @@ import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -50,6 +55,8 @@ import com.tripprofit.app.presentation.components.IconBadge
 import com.tripprofit.app.presentation.components.PermissionsCard
 import com.tripprofit.app.presentation.components.ScreenScaffold
 import com.tripprofit.app.presentation.components.StatTile
+import com.tripprofit.app.presentation.overlay.OverlayControlUiState
+import com.tripprofit.app.presentation.overlay.OverlayControlViewModel
 import com.tripprofit.app.presentation.theme.ThemePreviews
 import com.tripprofit.app.presentation.theme.TripProfitTheme
 
@@ -61,8 +68,18 @@ fun HomeScreen(
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = hiltViewModel(),
+    overlayControlViewModel: OverlayControlViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val overlayState by overlayControlViewModel.uiState.collectAsStateWithLifecycle()
+
+    // Starting the overlay without the permission sends the user to the system screen once.
+    LaunchedEffect(overlayState.permissionMissing) {
+        if (overlayState.permissionMissing) {
+            permissionActions.onRequestOverlay()
+            overlayControlViewModel.onPermissionPromptHandled()
+        }
+    }
 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         viewModel.onScreenResumed()
@@ -93,6 +110,11 @@ fun HomeScreen(
             ScreenReaderCard(
                 status = uiState.screenReader,
                 onChooseApps = onOpenSettings,
+            )
+
+            OverlayControlCard(
+                state = overlayState,
+                onToggle = overlayControlViewModel::onToggle,
             )
 
             TodaySummaryCard(uiState = uiState)
@@ -364,6 +386,59 @@ private fun ScreenReaderCard(
     }
 }
 
+@Composable
+private fun OverlayControlCard(
+    state: OverlayControlUiState,
+    onToggle: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Card(modifier = modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier
+                .toggleable(
+                    value = state.isEnabled,
+                    role = Role.Switch,
+                    onValueChange = onToggle,
+                )
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            IconBadge(
+                icon = Icons.Rounded.Layers,
+                containerColor = if (state.isRunning) {
+                    MaterialTheme.colorScheme.primaryContainer
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainerHighest
+                },
+                contentColor = if (state.isRunning) {
+                    MaterialTheme.colorScheme.onPrimaryContainer
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
+            )
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.home_overlay_title),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                Text(
+                    text = stringResource(
+                        when {
+                            state.permissionMissing -> R.string.home_overlay_permission_needed
+                            state.isRunning -> R.string.home_overlay_on
+                            else -> R.string.home_overlay_off
+                        },
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Switch(checked = state.isEnabled, onCheckedChange = null)
+        }
+    }
+}
+
 @ThemePreviews
 @Composable
 private fun HomeContentPreview() {
@@ -394,6 +469,10 @@ private fun HomeContentPreview() {
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 ScreenReaderCard(status = uiState.screenReader, onChooseApps = {})
+                OverlayControlCard(
+                    state = OverlayControlUiState(isEnabled = true, isRunning = true),
+                    onToggle = {},
+                )
                 TodaySummaryCard(uiState = uiState)
                 VehicleCard(uiState = uiState, onChange = {})
             }

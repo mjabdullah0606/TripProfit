@@ -58,6 +58,7 @@ import com.tripprofit.app.core.permission.PermissionState
 import com.tripprofit.app.core.util.formatEditableNumber
 import com.tripprofit.app.core.util.parseNonNegativeNumber
 import com.tripprofit.app.domain.model.AppSettings
+import com.tripprofit.app.domain.model.OverlaySettings
 import com.tripprofit.app.domain.model.SupportedDriverApp
 import com.tripprofit.app.domain.model.SupportedDriverApps
 import com.tripprofit.app.domain.model.ThemeMode
@@ -80,8 +81,21 @@ fun SettingsScreen(
     permissionActions: PermissionActions,
     modifier: Modifier = Modifier,
     viewModel: SettingsViewModel = hiltViewModel(),
+    overlaySettingsViewModel: OverlaySettingsViewModel = hiltViewModel(),
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val overlaySettings by overlaySettingsViewModel.settings.collectAsStateWithLifecycle()
+    val overlaySettingsActions = remember(overlaySettingsViewModel) {
+        OverlaySettingsActions(
+            onSizeScaleChange = overlaySettingsViewModel::onSizeScaleChange,
+            onTransparencyChange = overlaySettingsViewModel::onTransparencyChange,
+            onAnchorSelected = overlaySettingsViewModel::onAnchorSelected,
+            onResetPosition = overlaySettingsViewModel::onResetPosition,
+            onAlwaysOnTopChange = overlaySettingsViewModel::onAlwaysOnTopChange,
+            onPositionLockedChange = overlaySettingsViewModel::onPositionLockedChange,
+            onRememberPositionChange = overlaySettingsViewModel::onRememberPositionChange,
+        )
+    }
     val observedApps by viewModel.observedApps.collectAsStateWithLifecycle()
     val observedAppsActions = remember(viewModel) {
         ObservedAppsActions(
@@ -120,6 +134,8 @@ fun SettingsScreen(
                 onCurrencySymbolChange = viewModel::onCurrencySymbolChange,
                 observedApps = observedApps,
                 observedAppsActions = observedAppsActions,
+                overlaySettings = overlaySettings,
+                overlaySettingsActions = overlaySettingsActions,
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding),
@@ -141,6 +157,8 @@ private fun SettingsContent(
     onCurrencySymbolChange: (String) -> Unit,
     observedApps: ObservedAppsUiState,
     observedAppsActions: ObservedAppsActions,
+    overlaySettings: OverlaySettings,
+    overlaySettingsActions: OverlaySettingsActions,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -175,6 +193,11 @@ private fun SettingsContent(
             actions = observedAppsActions,
         )
 
+        OverlaySettingsSection(
+            settings = overlaySettings,
+            actions = overlaySettingsActions,
+        )
+
         PermissionsCard(
             title = stringResource(R.string.settings_section_permissions),
             state = permissionState,
@@ -186,7 +209,7 @@ private fun SettingsContent(
 }
 
 @Composable
-private fun SettingsSection(
+internal fun SettingsSection(
     title: String,
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
@@ -679,7 +702,17 @@ private fun SettingsContentPreview() {
                     onRemoveCustom = {},
                     onTurnAllOff = {},
                 ),
-                modifier = Modifier.height(1600.dp),
+                overlaySettings = OverlaySettings(),
+                overlaySettingsActions = OverlaySettingsActions(
+                    onSizeScaleChange = {},
+                    onTransparencyChange = {},
+                    onAnchorSelected = {},
+                    onResetPosition = {},
+                    onAlwaysOnTopChange = {},
+                    onPositionLockedChange = {},
+                    onRememberPositionChange = {},
+                ),
+                modifier = Modifier.height(2400.dp),
             )
         }
     }
