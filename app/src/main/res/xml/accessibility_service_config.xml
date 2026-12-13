@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Read-only accessibility configuration.
+
+    Declared: window state and content events, and permission to read window content.
+    Deliberately NOT declared, so the service cannot do these even if its code were changed:
+      canPerformGestures, canTakeScreenshot, canRequestTouchExplorationMode,
+      canRequestFilterKeyEvents, flagRequestTouchExplorationMode, isAccessibilityTool.
+
+    The packages that produce events are not listed here. They come from the user's selection in
+    Settings and are applied at runtime by TripProfitAccessibilityService. Views that Android does
+    not consider important for accessibility are excluded (no flagIncludeNotImportantViews) to keep
+    each read small; add that flag only if a supported app hides text from the tree.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagReportViewIds"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/accessibility_service_description"
+    android:notificationTimeout="100" />

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TripProfit</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common -->
+    <string name="action_undo">Undo</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_clear">Clear</string>
+    <string name="value_km">%1$.1f km</string>
+    <string name="value_minutes">%1$d min</string>
+    <string name="error_settings_unavailable">Unable to open system settings on this device.</string>
+
+    <!-- Permissions -->
+    <string name="permission_overlay_title">Display over other apps</string>
+    <string name="permission_overlay_body">Lets TripProfit show its profit overlay on top of your ride-hailing app.</string>
+    <string name="permission_accessibility_title">Accessibility service</string>
+    <string name="permission_accessibility_body">Lets TripProfit read trip details shown in the driver apps you choose in Settings. It is read-only and never taps, accepts or changes anything.</string>
+    <string name="permission_notifications_title">Notifications</string>
+    <string name="permission_notifications_body">Needed for the status notification shown while the overlay is active.</string>
+    <string name="permission_granted">Granted</string>
+    <string name="permission_action_grant">Grant</string>
+    <string name="permission_action_open_settings">Open settings</string>
+
+    <!-- Accessibility service (shown in system settings) -->
+    <string name="accessibility_service_label">TripProfit</string>
+    <string name="accessibility_service_description">TripProfit reads what is shown on screen in the ride-hailing driver apps you choose, to calculate your profit. It is read-only: it never taps, swipes or changes anything, it ignores every other app, and it skips password and text-entry fields.</string>
+
+    <!-- Home -->
+    <string name="home_title">TripProfit</string>
+    <string name="home_setup_title">Setup required</string>
+    <string name="home_ready_title">Setup complete</string>
+    <string name="home_ready_body">All permissions are granted.</string>
+    <string name="home_today">Today</string>
+    <string name="home_net_profit">Net profit</string>
+    <string name="home_profit_per_km">%1$s per km</string>
+    <string name="home_no_trips_today">No trips recorded today yet.</string>
+    <string name="home_stat_trips">Trips</string>
+    <string name="home_stat_distance">Distance</string>
+    <string name="home_stat_fare">Fare</string>
+    <string name="home_stat_cost">Cost</string>
+    <string name="home_vehicle_cost_per_km">Cost per km: %1$s</string>
+    <string name="home_change">Change</string>
+    <string name="home_cost_hint_title">Set your running cost</string>
+    <string name="home_cost_hint_body">Add your cost per km in Settings so profit is calculated accurately.</string>
+    <string name="home_cost_hint_action">Open settings</string>
+
+    <string name="home_reader_title">Screen reading</string>
+    <string name="home_reader_disconnected">Not connected. Turn on the TripProfit accessibility service to start.</string>
+    <string name="home_reader_no_apps">Connected, but no driver apps are turned on. Choose your apps in Settings.</string>
+    <string name="home_reader_choose_apps">Choose apps</string>
+    <string name="home_reader_waiting">Connected. Open one of your supported driver apps to see it here.</string>
+    <string name="home_reader_last_read">Connected. Last read %1$s: %2$d elements at %3$s.</string>
+
+    <!-- History -->
+    <string name="history_title">History</string>
+    <string name="history_clear_all">Clear all</string>
+    <string name="history_empty_title">No trips yet</string>
+    <string name="history_empty_body">Trips you record will appear here with their fare, cost and profit.</string>
+    <string name="history_trip_deleted">Trip deleted</string>
+    <string name="history_delete_trip">Delete trip</string>
+    <string name="history_unknown_platform">Unknown platform</string>
+    <string name="history_net_profit">Net profit</string>
+    <string name="history_fare">Fare</string>
+    <string name="history_clear_dialog_title">Clear history?</string>
+    <string name="history_clear_dialog_body">This permanently deletes all recorded trips and cannot be undone.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_dynamic_color">Dynamic color</string>
+    <string name="settings_dynamic_color_summary">Use colors from your wallpaper</string>
+    <string name="settings_dynamic_color_unsupported">Requires Android 12 or later</string>
+    <string name="settings_section_vehicle">Vehicle</string>
+    <string name="vehicle_electric_bike">Electric bike</string>
+    <string name="vehicle_motorcycle">Motorcycle</string>
+    <string name="vehicle_car">Car</string>
+    <string name="vehicle_tuk_tuk">Tuk tuk</string>
+    <string name="settings_section_costs">Costs and targets</string>
+    <string name="settings_currency_symbol">Currency symbol</string>
+    <string name="settings_currency_symbol_hint">Shown next to every amount</string>
+    <string name="settings_cost_per_km">Running cost per km</string>
+    <string name="settings_cost_per_km_hint">Fuel or energy, maintenance and wear for each kilometre</string>
+    <string name="settings_min_profit_per_km">Target profit per km</string>
+    <string name="settings_min_profit_per_km_hint">Profit per km below this value is highlighted</string>
+    <string name="settings_currency_symbol_required">Enter a currency symbol</string>
+    <string name="settings_invalid_number">Enter a valid number</string>
+    <string name="settings_per_km_suffix">per km</string>
+    <string name="settings_section_observed_apps">Supported driver apps</string>
+    <string name="settings_observed_apps_summary">Turn on the driver apps you work with. TripProfit only reads the apps you turn on and ignores every other app.</string>
+    <string name="settings_observed_apps_empty">No apps selected, so TripProfit reads nothing.</string>
+    <string name="settings_observed_apps_remove">Remove %1$s</string>
+    <string name="settings_observed_apps_input_label">Package name</string>
+    <string name="settings_observed_apps_input_hint">Found in the app\'s Play Store link, after id=</string>
+    <string name="settings_observed_apps_add">Add app</string>
+    <string name="settings_observed_apps_turn_all_off">Turn all apps off</string>
+    <string name="settings_observed_apps_custom_title">Custom apps</string>
+    <string name="settings_observed_apps_advanced">Advanced: add another app</string>
+    <string name="settings_observed_apps_error_invalid">Enter a valid package name, for example com.example.driver</string>
+    <string name="settings_observed_apps_error_protected">System settings and security screens can never be read</string>
+    <string name="settings_observed_apps_error_duplicate">This app is already in the list</string>
+    <string name="settings_observed_apps_error_limit">The list is full. Remove an app first.</string>
+    <string name="settings_section_permissions">Permissions</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_about_privacy">All data stays on this device. TripProfit does not use the internet.</string>
+    <string name="settings_about_read_only">TripProfit is read-only. It never taps, accepts or changes anything in other apps.</string>
+</resources>
